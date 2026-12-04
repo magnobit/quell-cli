@@ -21,7 +21,7 @@ func newRootCmd() *cobra.Command {
 	root := &cobra.Command{
 		Use:          "quell",
 		Short:        "Quell — backend-agnostic quantum circuit language",
-		Long:         "Quell is an open-source, backend-agnostic quantum circuit language.\nWrite once, run on IBM Quantum, AWS Braket, Google Quantum Engine, IonQ, Rigetti, or Azure Quantum.",
+		Long:         "Public CLI for the Quell language. Available targets and execution paths depend on the pinned Quell module and backend capabilities.",
 		Version:      version,
 		SilenceUsage: true,
 	}
@@ -42,6 +42,7 @@ func newRootCmd() *cobra.Command {
 	root.AddCommand(newServeCmd())
 	root.AddCommand(newAskCmd())
 	root.AddCommand(newConvertCmd())
+	root.AddCommand(newSDKCmd())
 	root.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "Print the quell version",
