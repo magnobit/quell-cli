@@ -1,6 +1,6 @@
 # quell-cli
 
-The command-line tool for [Quell](https://qubitlabs.magnobit.com) — a backend-agnostic quantum circuit language. Write a circuit once in Quell, then compile or run it against IBM Quantum, AWS Braket, Google Quantum Engine, IonQ, Rigetti, or Azure Quantum, using your own credentials for whichever provider you choose.
+The Apache-2.0 command-line wrapper for [Quell](https://github.com/magnobit/quell), a provider-neutral quantum programming language and compiler/runtime. Write a circuit once, simulate it locally, or compile it to Qiskit, OpenQASM 2, OpenQASM 3, Cirq, Braket, or Q#. Submitting to IBM Quantum, AWS Braket, Google, IonQ, Rigetti, or Azure uses your own credentials and is a separate step. QubitLabs is not required for local development. A successful compile is not a claim that a device ran.
 
 ## Install
 
@@ -12,7 +12,7 @@ go install github.com/magnobit/quell-cli@latest
 
 Or download the binary for your platform from [Releases](https://github.com/magnobit/quell-cli/releases) and put it on your `PATH`.
 
-> Both `quell-cli` and the underlying `magnobit/quell` compiler/runtime it depends on are public, so a normal `go install`/`go build` from a fresh clone works with no special access — the CLI wrapper source here is readable end to end so you can see exactly what it does and how it talks to each provider before you hand it credentials.
+`github.com/magnobit/quell` and `github.com/magnobit/quell-cli` are both public on GitHub today, so `go install github.com/magnobit/quell-cli@v0.0.6` can fetch the module without a private token. The compiler's LICENSE is still proprietary and says not to disclose that source. This Apache-2.0 file covers only the wrapper in this repository. Public visibility is not an open-source grant for the compiler. See the compiler repo's `docs/QUELL_OPEN_CORE_RECOMMENDATION.md`.
 
 ## Usage
 
@@ -67,4 +67,4 @@ ibm:
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE). This covers the CLI wrapper source in this repository; it does not grant rights to Magnobit's private Quell compiler/runtime that the released binaries link against.
+Apache 2.0 — see [LICENSE](LICENSE). This covers the CLI wrapper source in this repository. It does not relicense `github.com/magnobit/quell`. That module is public on GitHub and its LICENSE is still proprietary. The published wrapper tag today is v0.0.6. The in-tree `quell/cmd/quell` binary reports 0.0.9. Language 0.10.0 and IR `quell-ir-v1` are different numbers.
