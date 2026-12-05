@@ -46,8 +46,18 @@ jobs:
             GOOS=$os GOARCH=$arch go build -o "$out" .
           done
 
+      # GitHub's own CLI (preinstalled on hosted runners) instead of a
+      # third-party action: the org only allows GitHub-created and magnobit
+      # actions, and this keeps the release step inside that policy.
       - name: Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Works whether the tag was pushed from git (no release yet) or
+          # created from the GitHub "Draft a new release" page (release exists).
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+          fi
