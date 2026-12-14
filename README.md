@@ -12,7 +12,7 @@ go install github.com/magnobit/quell-cli@latest
 
 Or download the binary for your platform from [Releases](https://github.com/magnobit/quell-cli/releases) and put it on your `PATH`.
 
-`github.com/magnobit/quell` and `github.com/magnobit/quell-cli` are both public on GitHub today, so `go install github.com/magnobit/quell-cli@v0.1.0` can fetch the module without a private token. The compiler's LICENSE is still proprietary and says not to disclose that source. This Apache-2.0 file covers only the wrapper in this repository. Public visibility is not an open-source grant for the compiler. See the compiler repo's `docs/QUELL_OPEN_CORE_RECOMMENDATION.md`.
+`github.com/magnobit/quell` and `github.com/magnobit/quell-cli` are both public on GitHub today, so `go install github.com/magnobit/quell-cli@v0.2.1` can fetch the module without a private token. The compiler's LICENSE is still proprietary and says not to disclose that source. This Apache-2.0 file covers only the wrapper in this repository. Public visibility is not an open-source grant for the compiler. See the compiler repo's `docs/QUELL_OPEN_CORE_RECOMMENDATION.md`.
 
 ## Usage
 
@@ -67,4 +67,4 @@ ibm:
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE). This covers the CLI wrapper source in this repository. It does not relicense `github.com/magnobit/quell`. That module is public on GitHub and its LICENSE is still proprietary. The published wrapper tag today is v0.1.0. The in-tree `quell/cmd/quell` binary reports 0.0.9. Language 0.11.0 and IR `quell-ir-v1` are different numbers.
+Apache 2.0 — see [LICENSE](LICENSE). This covers the CLI wrapper source in this repository. It does not relicense `github.com/magnobit/quell`. That module is public on GitHub and its LICENSE is still proprietary. The published wrapper tag today is v0.2.1. The in-tree `quell/cmd/quell` binary reports 0.0.9. Language 0.11.0 and IR `quell-ir-v1` are different numbers.
