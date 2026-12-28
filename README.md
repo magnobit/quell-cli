@@ -26,6 +26,7 @@ quell state <file.quell>              Exact local statevector of the gates befor
 quell observe <file.quell>            Exact local expectation of an `observable`
 quell gradient <file.quell>           Central-difference gradient of that expectation
 quell vqe <file.quell>                Nelder-Mead minimisation of that expectation
+quell assure <request.json>           Verify, lock, replay or compare programs and print the evidence as JSON
 quell fmt <file.quell>                Format a Quell source file (--write to reformat in place, --check for CI)
 quell lsp                             Start the language server (LSP over stdio) — diagnostics + format-on-save
 quell pkg add/get/list                Manage packages (git repos, no hosted registry) — see quell pkg --help
