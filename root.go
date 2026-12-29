@@ -4,7 +4,9 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -43,6 +45,7 @@ func newRootCmd() *cobra.Command {
 	root.AddCommand(newAskCmd())
 	root.AddCommand(newConvertCmd())
 	root.AddCommand(newSDKCmd())
+	root.AddCommand(newAssureCmd())
 	root.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "Print the quell version",
@@ -55,21 +58,29 @@ func newRootCmd() *cobra.Command {
 	return root
 }
 
-// loadConfigFrom loads quell.config.yml/.yaml, or the file at path if given,
-// falling back to execute.Default() when nothing is found. It's just the
-// base layer — callers then apply CLI-flag and --set overrides on top.
-func loadConfigFrom(path string) *execute.Config {
-	paths := []string{"quell.config.yml", "quell.config.yaml"}
+// loadConfigFrom loads the file at path, or else quell.config.yml/.yaml from
+// the current directory when there is one, or else the defaults. A file that
+// is there but cannot be used is an error: running with other settings than
+// the ones written down would be worse than not running.
+func loadConfigFrom(path string) (*execute.Config, error) {
 	if path != "" {
-		paths = []string{path}
-	}
-	for _, p := range paths {
-		cfg, err := execute.Load(p)
-		if err == nil {
-			return cfg
+		cfg, err := execute.Load(path)
+		if err != nil {
+			return nil, fmt.Errorf("config %s: %w", path, err)
 		}
+		return cfg, nil
 	}
-	return execute.Default()
+	for _, p := range []string{"quell.config.yml", "quell.config.yaml"} {
+		cfg, err := execute.Load(p)
+		if errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			return nil, fmt.Errorf("config %s: %w", p, err)
+		}
+		return cfg, nil
+	}
+	return execute.Default(), nil
 }
 
 func readFile(path string) string {
