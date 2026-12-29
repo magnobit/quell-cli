@@ -47,7 +47,10 @@ for the full flag list.`,
 				return fmt.Errorf("parse/compile error: %w", err)
 			}
 
-			cfg := loadConfigFrom(configPath)
+			cfg, err := loadConfigFrom(configPath)
+			if err != nil {
+				return err
+			}
 			applyRunFlags(cmd, cfg, backendOverride)
 			if err := applySetFlags(cfg, setFlags); err != nil {
 				return err

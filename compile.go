@@ -42,10 +42,10 @@ func newCompileCmd() *cobra.Command {
 			}
 
 			for _, n := range result.OptimizerNotes {
-				fmt.Printf("Optimizer: %s\n", n)
+				fmt.Fprintf(cmd.ErrOrStderr(), "Optimizer: %s\n", n)
 			}
 			for _, w := range result.Warnings {
-				fmt.Printf("Warning: %s\n", w)
+				fmt.Fprintf(cmd.ErrOrStderr(), "Warning: %s\n", w)
 			}
 
 			if outFile != "" {
@@ -55,7 +55,7 @@ func newCompileCmd() *cobra.Command {
 				fmt.Printf("Written to %s\n", outFile)
 				return nil
 			}
-			fmt.Println(result.Code)
+			fmt.Fprintln(cmd.OutOrStdout(), result.Code)
 			return nil
 		},
 	}
